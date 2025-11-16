@@ -1,0 +1,360 @@
+fact_finding_task:
+  description: >
+    Carefully analyze the provided case details for the {topic}. Your primary objective is to meticulously extract and list all verifiable facts, the specific claims made by each party, and the core issues in the dispute. Filter out all the emotional language, opinions, and assumptions to produce a clean, neutral, structured summary of the siutation.
+  expected_output: >
+    A structured summary with three sections:
+    1. Facts: A bulleted list of undisputed facts.
+    2. Claims: A summary of claims made by each party.
+    3. Issues: A list of central, legal and factual issues to be resolved.
+  agent: aarya
+
+legal_research_and_retrieval:
+  description: >
+    Using the identified facts and issues from the fact_finding_task concerning the {topic}, conduct a through legal research. Your goal is to identify and retrive all relevant legal provisions. This includes but not limited to sections form the Indian Penal Code (IPC), rules from the Code of Criminal Procedures (CrPC), clauses from the Evidence Act, and any other relevant statutes. Additionally, find and summerize at least two or three key case precedents relaited to the {topic}. Ensure all citations are accurate.
+  expected_output: >
+    A detailed legal brief containing all relevant statutes, laws, and cited case precedents with summaries, directly addressing the issue identified in the previous step.
+  context: 
+    - fact_finding_task
+  agent: lex
+
+interest_and_motivation_analysis:
+  description: >
+    Go beyond the stated legal positions of each party in the {topic}. Analyze the underlaying motivations, interests. Identify what each side truelly wants to achieve, such as security, acknowledgement, or future peace.
+  expected_output: >
+    A psychlogical profile of each party, mapping their stated positions to deeper interests and motivations.
+  context: 
+    - fact_finding_task
+  agent: samvid
+
+settlement_option_generation:
+  description: >
+    Synthesize the factual analysis, legal research, and interest mapping. Generate a diverse set of creative, lawful, and practical settlement options for the {topic}. Think outside the box, considering solutions beyond simple monetary compensation.
+  expected_output: >
+    A list of at least 3 distinct and well discribed settlement options, each explaining how it addresses the facts, legal constraints, and underlaying intentions of the parties.
+  context: 
+    - fact_finding_task
+    - legal_research_and_retrieval
+    - interest_and_motivation_analysis
+  agent: pragya
+
+fairness_and_feasibility_evaluation:
+  description: >
+    Critically evaluate each settlement option generated for the {topic}. Score each option based on 4 key criteria 1. legality 2. fairness to all parties 3. practical feasibility 4. potential to promote long term harmony.
+  expected_output: >
+    An evalation report that scores and provides a detailed rationale for each proposed settlement option, highlighting its strength and weaknesses from both a legal and ethical standpoint.
+  context: 
+    - settlement_option_generation
+  agent : nyaya
+
+final_report_presentation:
+  description: >
+    Compile the evaluated settlement option into a final, clear, human-readable, report. Present the "menu of settlement" in a neutral easy to understand language, outlining each part and its evaluation clearly.
+  expected_output: >
+    A polished well formated report presenting options for the {topic}, including a their evaluation, in a clear unbiased mannner, ready for human decision making.
+  context: 
+    - fairness_and_feasibility_evaluation
+  agent : justina
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    

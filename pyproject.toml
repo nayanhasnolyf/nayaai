@@ -1,0 +1,23 @@
+[project]
+name = "nayaai"
+version = "0.1.0"
+description = "nayaai using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=0.165.1,<1.0.0"
+]
+
+[project.scripts]
+nayaai = "nayaai.main:run"
+run_crew = "nayaai.main:run"
+train = "nayaai.main:train"
+replay = "nayaai.main:replay"
+test = "nayaai.main:test"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
